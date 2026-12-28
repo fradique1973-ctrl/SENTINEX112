@@ -1,0 +1,17 @@
+SENTINEX – Site + App (Netlify)
+
+COMO COLOCAR ONLINE (sem programar)
+1. Descomprima o ficheiro .zip. Fica uma pasta "sentinex-netlify".
+2. Abra https://app.netlify.com/drop (inicie sessão ou crie conta gratuita).
+3. Arraste a PASTA para a zona "Drag and drop your project folder here".
+4. Em segundos recebe um endereço do tipo https://nome-aleatorio.netlify.app
+5. Para mudar o nome: Site configuration > General > Change site name.
+
+ENDEREÇOS
+- Site:  https://O-SEU-SITE.netlify.app/
+- App:   https://O-SEU-SITE.netlify.app/app/   (instalável no telemóvel)
+
+NOTAS
+- Mapa interativo partilhado: /assets/sxmap.js e /assets/sxmap.css (não apagar).
+- Todos os dados são simulados. Nenhum reporte é enviado.
+- Para atualizar: arraste de novo a pasta atualizada (Deploys > Drag and drop).

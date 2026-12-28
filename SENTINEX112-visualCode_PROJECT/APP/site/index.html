@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SENTINEX – Protótipo UX/UI</title>
+<meta name="description" content="SENTINEX: rede inteligente de proteção e vigilância territorial. Mapa de risco de incêndio, alertas e app para reportar ocorrências. Protótipo académico com dados simulados.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/sxmap.css">
+<meta name="theme-color" content="#080A0B">
+<meta property="og:title" content="SENTINEX – Rede Inteligente de Proteção e Vigilância Territorial">
+<meta property="og:description" content="Ver antes. Agir a tempo. Plataforma de vigilância e proteção contra incêndios florestais. Protótipo académico.">
+<meta property="og:image" content="/assets/hero.jpg">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#080A0B;--sf:#0F1214;--sf2:#15191B;--ln:#30383B;--cd:linear-gradient(135deg,#1c120d,#101416 70%);--tx:#F4F1EE;--mu:#A9B1B8;--or:#FF6A00;--ob:linear-gradient(180deg,#CC4A10,#AE380B);--obx:#FFFFFF;
+--k1:#35C28B;--k2:#F2D14B;--k3:#FF9A1F;--k4:#F0384B;--fh:"Space Grotesk","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+:root[data-theme="light"]{--bg:#F6F3F0;--sf:#FFFFFF;--sf2:#EFE9E4;--ln:#E0D5CC;--cd:#FFFFFF;--tx:#14100D;--mu:#5E5249;--or:#C4470F;--ob:linear-gradient(180deg,#CC4A10,#AE380B);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.12}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:22px;padding:14px 32px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:12px;font:700 24px var(--fh);letter-spacing:.06em;color:var(--tx);text-decoration:none}
+nav{display:flex;gap:6px;margin-left:34px;flex-wrap:wrap;align-items:center}
+nav a{padding:8px 12px;border-radius:8px;color:var(--tx);text-decoration:none;font-weight:500;font-size:14.5px;opacity:.85}
+nav a.on{opacity:1;color:var(--or)}
+nav a.map{border:1px solid var(--or);color:var(--or);opacity:1;display:inline-flex;align-items:center;gap:7px}
+nav a.map i{width:7px;height:7px;border-radius:50%;background:var(--k4);animation:pl 1.6s infinite}
+.hr{margin-left:auto;display:flex;gap:10px;align-items:center}
+#th{border:1px solid var(--ln);background:var(--sf2);border-radius:8px;padding:8px 10px;font-size:13px}
+main>section{scroll-margin-top:110px;display:none}main>section.on{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:8px;border:1px solid var(--or);background:transparent;font-weight:500;text-decoration:none;color:var(--or)}
+.btn.p{background:var(--ob);color:var(--obx);border-color:transparent}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden;background:#080A0B;color:#F4F1EE;min-height:560px;display:flex;align-items:center}
+
+.hero .wrap{position:relative;width:100%;padding-top:56px;padding-bottom:56px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #3a2417;background:#0d1015;color:#FF6A00;border-radius:999px;padding:8px 16px;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:26px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);max-width:640px;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:#FF6A00}
+.hero h1+i{display:block;width:56px;height:2px;background:#FF6A00;margin:26px 0 22px}
+.hero p.l{max-width:440px;color:#C9CFD4;font-size:19px;margin-bottom:30px}
+.livelink{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 16px;border-radius:10px;border:1px solid #5a2f1a;background:rgba(255,106,0,.12);color:#F4F1EE;text-decoration:none;font-size:14px}
+.livelink i{width:8px;height:8px;border-radius:50%;background:#F0384B;animation:pl 1.6s infinite}
+.livelink b{color:#FF6A00;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.stats div{display:flex;gap:14px;align-items:center;padding:22px 24px;border-right:1px solid var(--ln)}.stats div:last-child{border:0}
+.stats b{display:block;font:500 19px var(--fh)}.stats span{color:var(--mu);font-size:13.5px}
+svg.ic{width:34px;height:34px;flex:none;fill:none;stroke:var(--or);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--cd);border:1px solid color-mix(in srgb,var(--or) 35%,var(--ln));border-radius:12px;padding:22px}
+.card h3{font-size:21px;margin-bottom:4px}.card p{color:var(--mu);font-size:14px}
+.card .ib{width:62px;height:62px;border:1px solid color-mix(in srgb,var(--or) 55%,transparent);border-radius:10px;display:grid;place-items:center;background:rgba(255,106,0,.1);margin-bottom:14px}
+.card .sl{color:var(--or);font-size:14px;margin-bottom:10px}
+.tag{display:inline-block;font:600 11px var(--fb);letter-spacing:.12em;color:var(--or);margin-bottom:8px}
+h2.s{font-size:32px;margin:40px 0 6px}.lead{color:var(--mu);margin-bottom:20px;max-width:640px}
+.feat{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;border:1px solid var(--or);border-radius:16px;padding:32px;background:radial-gradient(600px 300px at 90% 50%,rgba(255,106,0,.16),transparent 70%),var(--cd);margin:32px 0}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+.feat h2{font-size:36px;margin:6px 0 10px}.feat .chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.feat .chips span{border:1px solid var(--ln);background:var(--sf2);border-radius:999px;padding:6px 14px;font-size:13px}
+#mini{width:100%;max-width:230px;margin:0 auto;display:block}
+.seg{display:inline-flex;background:var(--sf2);border-radius:10px;padding:3px;gap:2px;border:1px solid var(--ln)}
+.seg button{border:0;background:none;padding:9px 16px;border-radius:8px;font-weight:500;font-size:14px;color:var(--mu)}
+.seg button[aria-pressed="true"]{background:var(--ob);color:var(--obx)}
+.plat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;margin-top:16px}
+@media(max-width:860px){.plat{grid-template-columns:1fr}}
+.hot{animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.hot,nav a.map i,.livelink i{animation:none}}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font:600 13px var(--fh);color:#080A0B}
+.bar{height:6px;border-radius:4px;background:var(--sf2);margin:4px 0 10px}.bar b{display:block;height:100%;border-radius:4px;background:var(--or)}
+.row{display:flex;justify-content:space-between;font-size:13px}.row span:last-child{color:var(--mu)}
+.side{display:flex;flex-direction:column;gap:16px}
+.al{display:flex;gap:10px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);width:100%;text-align:left;margin-bottom:8px}
+.al i{width:4px;border-radius:2px;flex:none}.al small{color:var(--mu);display:block}
+.ok{color:var(--k1);font-weight:600;font-size:13px;margin-top:8px}
+.chat{max-width:760px;margin:36px 0 0}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:240px;padding:6px 0 14px}
+.m{padding:12px 14px;border-radius:12px;max-width:88%;white-space:pre-line}
+.m.u{align-self:flex-end;background:var(--ob);color:var(--obx)}.m.a{background:var(--sf);border:1px solid var(--ln)}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips2 button{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:8px 14px;font-size:13px}
+.inp{display:flex;gap:8px}.inp input{flex:1;padding:12px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
+.apps{display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;padding:20px 0}
+.phone{width:290px;height:580px;border-radius:38px;border:8px solid #1c2630;background:#080A0B;color:#F4F1EE;padding:22px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px #0006;overflow:hidden}
+.phone h3{font-size:22px}.phone .mu{color:#A9B1B8;font-size:13px}
+.pc{background:linear-gradient(135deg,#1c100a,#0b1016);border:1px solid #3a2417;border-radius:12px;padding:14px}
+.sos{background:#2a1118;border:1px solid #6b2230;color:#ffb3bd;border-radius:10px;padding:8px 12px;font-size:12px;margin-top:auto}
+.phone .btn{justify-content:center;width:100%}
+.chp{display:flex;gap:8px;flex-wrap:wrap}.chp button{border:1px solid #5a2f1a;background:#120c09;color:#F4F1EE;border-radius:999px;padding:8px 12px;font-size:13px}.chp button[aria-pressed="true"]{background:#FF6A00;color:#fff;border-color:#FF6A00}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:4px;border-radius:2px;background:#2A2019}.steps i.d{background:#FF6A00}
+ul.l{padding-left:18px;color:var(--mu)}ul.l li{margin:6px 0}
+footer{color:var(--mu);font-size:12px;text-align:center;padding:26px;border-top:1px solid var(--ln)}
+
+.hm{position:absolute;right:0;top:0;height:100%;width:66%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.par{height:100%;width:100%;display:flex;justify-content:flex-start;transition:transform .5s ease-out;transform:translate3d(var(--px,0),var(--py,0),0)}
+.hmi{position:relative;height:100%;aspect-ratio:1000/553;flex:none;transform-origin:30% 45%}
+.hmi img{position:absolute;inset:0;width:100%;height:100%}
+.flk,.lock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flk{mix-blend-mode:screen;opacity:.25;background:radial-gradient(60% 40% at 45% 88%,rgba(255,106,0,.38),rgba(255,106,0,0) 70%),radial-gradient(40% 30% at 82% 58%,rgba(255,140,40,.26),rgba(255,140,40,0) 70%)}
+#emb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{z-index:2}
+.tick{display:flex;align-items:center;border-top:1px solid var(--ln);background:var(--sf);overflow:hidden}
+.tl{flex:none;display:flex;align-items:center;gap:8px;padding:10px 18px;font:600 11px var(--fh);letter-spacing:.14em;color:var(--or);border-right:1px solid var(--ln);background:var(--sf2);position:relative;z-index:1}
+.tl i{width:7px;height:7px;border-radius:50%;background:var(--k4)}
+.tkw{overflow:hidden;flex:1}.tk{display:flex;gap:44px;white-space:nowrap;width:max-content;padding:10px 22px;font-size:13px;color:var(--mu)}
+.tk b{color:var(--tx);font-weight:600}.tk em{font-style:normal;color:var(--or)}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn.p:hover{box-shadow:0 10px 26px rgba(255,106,0,.35)}
+.card{transition:transform .25s,border-color .25s}.grid>.card:hover{transform:translateY(-4px);border-color:var(--or)}
+@media(max-width:860px){.hm{width:100%;opacity:.4;-webkit-mask-image:none;mask-image:none}.lock{display:none}}
+@media (prefers-reduced-motion:no-preference){
+ .hmi{animation:hov 9s ease-in-out infinite;will-change:transform}
+ @keyframes hov{0%,100%{transform:translateY(0) scale(1.02) rotate(0)}50%{transform:translateY(-9px) scale(1.05) rotate(-.25deg)}}
+ .flk{animation:flk 3.6s infinite}
+ @keyframes flk{0%{opacity:.2}12%{opacity:.55}20%{opacity:.28}34%{opacity:.62}47%{opacity:.3}60%{opacity:.72}75%{opacity:.26}90%{opacity:.5}100%{opacity:.2}}
+ .r1{transform-origin:330px 235px;animation:spin 46s linear infinite}.r2{transform-origin:330px 235px;animation:spin 30s linear infinite reverse}
+ .sweep{transform-origin:330px 235px;animation:spin 6.5s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ .br{transform-origin:330px 240px;animation:brp 2.6s ease-in-out infinite}@keyframes brp{50%{transform:scale(1.045);opacity:.7}}
+ .xh{animation:xb 1.4s steps(2) infinite}@keyframes xb{50%{opacity:.25}}
+ .hero .pill,.hero h1,.hero h1+i,.hero p.l,.hero .btns,.livelink{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+ .hero .pill{animation-delay:.1s}.hero h1{animation-delay:.25s}.hero h1+i{animation-delay:.5s}.hero p.l{animation-delay:.6s}.hero .btns{animation-delay:.75s}.livelink{animation-delay:.95s}
+ @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ .tk{animation:tkm 55s linear infinite}.tkw:hover .tk{animation-play-state:paused}@keyframes tkm{to{transform:translateX(-50%)}}
+ .tl i{animation:pl 1.4s infinite}
+ .stats svg.ic{animation:icp 3.2s ease-in-out infinite}@keyframes icp{50%{filter:drop-shadow(0 0 6px rgba(255,106,0,.7))}}
+ .wv{animation:wave 3.6s ease-in-out infinite}@keyframes wave{0%,100%{opacity:.5}50%{opacity:1;filter:brightness(1.35)}}
+ nav a.map{position:relative}nav a.map::after{content:"";position:absolute;inset:-1px;border-radius:8px;border:1px solid var(--or);animation:ping 2.2s ease-out infinite}@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(1.18,1.5);opacity:0}}
+ .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+}
+@media(max-width:860px){header{flex-wrap:wrap;gap:8px 12px;padding:10px 16px}.logo{font-size:20px}.hr{margin-left:auto}.hr .btn{display:none}nav{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;gap:2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:8px 10px;font-size:14px}.wrap{padding-left:20px;padding-right:20px}.hero .wrap{padding-top:40px}}
+.card.map{padding:0;overflow:hidden}.mapw{height:min(72vh,680px);min-height:380px}
+.mctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.time{display:flex;align-items:center;gap:10px;flex:1;min-width:240px}.time button{width:40px;height:40px;border-radius:50%;border:1px solid var(--or);background:var(--sf2);color:var(--or);flex:none}
+#t{flex:1;accent-color:var(--or)}#tl{min-width:104px;font:600 13px var(--fh)}
+.btn.on{background:var(--ob);color:#fff;border-color:transparent}
+.box{background:var(--sf2);border:1px solid #4a2f1f;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}.box p{color:var(--mu);font-size:13px}.box b{color:var(--tx)}
+.fi{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}.fi:last-of-type{border:0}.fi b{color:var(--or);font:600 12px var(--fh);letter-spacing:.1em;text-transform:uppercase;padding-top:3px}.fi span{color:var(--tx);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio" aria-label="SENTINEX – início">
+    <img src="/assets/symbol.png" alt="" width="28" height="35" style="display:block"><span>SENTINE<span style="color:var(--or)">X</span></span></a>
+  <nav aria-label="Principal"><a href="#inicio" data-v="inicio">Início</a><a href="#tecnologia" data-v="tecnologia">Tecnologia</a><a href="#solucoes" data-v="solucoes">Soluções</a><a class="map" href="#mapa" data-v="mapa"><i></i>Mapa de Risco</a><a href="#sobre" data-v="sobre">Sobre Nós</a></nav>
+  <div class="hr"><a class="btn" href="#sobre" style="padding:9px 18px;font-size:14px">Fale Connosco →</a><button id="th" type="button" aria-label="Alternar tema claro ou escuro">Tema</button></div>
+</header>
+<main>
+<section id="inicio">
+  <div class="hero"><div class="hm" id="hm"><div class="par" id="par"><div class="hmi"><img src="/assets/hero.jpg" alt="Drone SENTINEX a sobrevoar uma floresta em chamas, com painéis de deteção térmica e análise por IA" width="1000" height="553"><div class="flk"></div>
+<svg class="lock" viewBox="0 0 1000 553" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF6A00" stop-opacity="0"/><stop offset="1" stop-color="#FF6A00" stop-opacity=".38"/></linearGradient><clipPath id="cc"><circle cx="330" cy="235" r="338"/></clipPath></defs>
+<g class="r1"><circle cx="330" cy="235" r="338" fill="none" stroke="#FF6A00" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="6 14"/></g>
+<g class="r2"><circle cx="330" cy="235" r="262" fill="none" stroke="#FFB070" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="30 18 4 18"/></g>
+<g clip-path="url(#cc)"><g class="sweep"><path d="M330 235L668 235A338 338 0 0 0 607 41Z" fill="url(#swg)"/></g></g>
+<g class="br" fill="none" stroke="#FF6A00" stroke-width="2.4"><path d="M140 165V130H175M485 130H520V165M520 315V350H485M175 350H140V315"/></g>
+<g class="xh" fill="none" stroke="#FF6A00" stroke-width="1.6"><circle cx="330" cy="252" r="10"/><path d="M330 234v10M330 260v10M312 252h10M338 252h10"/></g>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#FF8A3A" letter-spacing="1.5"><text x="146" y="376">AIR-07 · TRACKING</text><text x="146" y="396" id="lk1">ALT 320 m · 4.2 m/s</text></g></svg></div></div><canvas id="emb" aria-hidden="true"></canvas></div>
+    <div class="wrap">
+      <div class="pill">◉ Proteção inteligente. Resposta autónoma.</div>
+      <h1>O <em>futuro</em> da <em>proteção</em> contra incêndios.</h1><i></i>
+      <p class="l">Tecnologia inteligente para antecipar, detetar e responder ao fogo.</p>
+      <div class="btns"><a class="btn p" href="#tecnologia">Descobrir a tecnologia →</a><a class="btn" href="#solucoes">Ver soluções →</a></div>
+      <a class="livelink" href="#mapa"><i></i><span><b>Mapa de risco ao vivo</b> · <span id="nhot">3</span> deteções ativas →</span></a>
+    </div></div>
+  <div class="tick" aria-label="Alertas em direto (simulado)"><span class="tl"><i></i>AO VIVO · SIMULADO</span><div class="tkw"><div class="tk" id="tk"></div></div></div>
+  <div class="stats">
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>24/7</b>Monitorização</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 0-3 3 3 3 0 0 0-1 5 3 3 0 0 0 4 3V5zM15 5a3 3 0 0 1 3 3 3 3 0 0 1 1 5 3 3 0 0 1-4 3V5z"/></svg><span><b>IA Avançada</b>Análise em tempo real</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Resposta Inteligente</b>Ação imediata e coordenada</span></div>
+    <div><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 2 5 4.5"/></svg><span><b>Proteção Total</b>Pessoas, florestas e património</span></div>
+  </div>
+  <div class="wrap">
+    <div class="feat">
+      <div><span class="tag">NOVO · AO VIVO</span><h2>Mapa de risco de Portugal</h2>
+        <p style="color:var(--mu);max-width:480px">Veja o risco de incêndio zona a zona e as deteções ativas. A informação adapta-se a quem consulta: cidadão, operacional ou comando.</p>
+        <div class="chips"><span>4 níveis de risco</span><span>Deteções em tempo real</span><span>3 perfis</span></div>
+        <div class="btns"><a class="btn p" href="#mapa">Abrir mapa de risco →</a><a class="btn" href="#solucoes">Reportar ocorrência</a></div></div>
+      <svg id="mini" viewBox="0 0 215 390" role="img" aria-label="Pré-visualização do mapa de risco de Portugal"></svg>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ib"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/><path d="M12 12l6-6"/></svg></div><h3>Deteção</h3><div class="sl">Detetamos o invisível.</div><p>Sensores avançados, drones e IA para identificar riscos antes que se tornem fogo.</p></div>
+      <div class="card"><div class="ib"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Prevenção</h3><div class="sl">Prevenir é proteger.</div><p>Mapeamento de risco, análise preditiva e alertas inteligentes para decisão certa.</p></div>
+      <div class="card"><div class="ib"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M3 7h18M12 7v4M7 11h10l2 5H5zM9 19h6"/></svg></div><h3>Resposta</h3><div class="sl">Cada segundo conta.</div><p>Respostas autónomas e equipas integradas para conter e minimizar o impacto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mapa"><div class="wrap">
+  <span class="tag">MAPA DE RISCO</span><h2 style="font-size:36px">Mapa de risco nacional</h2>
+  <p class="lead">Escolha o perfil, mova a linha do tempo e toque numa zona. Aproxime com dois dedos ou com a roda do rato.</p>
+  <div class="seg" role="group" aria-label="Perfil de utilizador" id="seg"></div>
+  <div class="mctl">
+    <div class="seg" id="layers" role="group" aria-label="Camadas do mapa"><button type="button" data-l="risk" aria-pressed="true">Risco</button><button type="button" data-l="temp" aria-pressed="false">Temperatura</button><button type="button" data-l="wind" aria-pressed="false">Vento</button></div>
+    <div class="time"><button id="play" type="button" aria-label="Reproduzir previsão">▶</button><input id="t" type="range" min="0" max="48" value="0" aria-label="Horas a partir de agora"><output id="tl">Agora · 16:00</output></div>
+    <button class="btn" id="sim" type="button" data-ops hidden>Simular propagação</button><button class="btn" id="drone" type="button" data-ops hidden>Enviar drone</button>
+  </div>
+  <div class="plat">
+    <div class="card map"><div class="sxm mapw" id="mw"><svg id="mapsvg" role="img" aria-label="Mapa interativo de Portugal continental dividido em zonas hexagonais coloridas por nível de risco"></svg><div id="tip" class="sxtip"></div><div class="sxleg" id="leg"></div><div class="sxzc"><button id="zi" type="button" aria-label="Aproximar">+</button><button id="zo" type="button" aria-label="Afastar">−</button><button id="zr" type="button" aria-label="Repor vista" style="font-size:13px">⌂</button></div><div class="sxhint">Dois dedos ou roda: zoom · arrastar · toque numa zona</div></div></div>
+    <div class="side"><div class="card" id="det" aria-live="polite"></div><div class="card"><h3 style="font-size:18px;margin-bottom:10px">Alertas</h3><div id="als"></div></div></div>
+  </div>
+</div></section>
+
+<section id="tecnologia"><div class="wrap">
+  <span class="tag">TECNOLOGIA</span><h2 style="font-size:36px">O ecossistema SENTINEX</h2>
+  <p class="lead">Seis módulos que crescem em conjunto, sem necessidade de mudar de marca.</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">WATCH</span><h3>Monitorização</h3><p>Sensores e câmaras térmicas em vigilância permanente.</p></div>
+    <div class="card"><span class="tag">AIR</span><h3>Drones</h3><p>Reconhecimento aéreo autónomo das zonas em alerta.</p></div>
+    <div class="card"><span class="tag">AI</span><h3>Inteligência artificial</h3><p>Deteção de anomalias e previsão de risco, sempre explicável.</p></div>
+    <div class="card"><span class="tag">OPS</span><h3>Operações</h3><p>Informação em tempo real para as equipas no terreno.</p></div>
+    <div class="card"><span class="tag">COMMAND</span><h3>Centro de comando</h3><p>Visão nacional e decisão humana apoiada por recomendações.</p></div>
+    <div class="card"><span class="tag">RESPONSE</span><h3>Intervenção rápida</h3><p>Coordenação com bombeiros, proteção civil, GNR e municípios.</p></div>
+  </div>
+  <div class="chat"><span class="tag">SENTINEX AI</span><h2 style="font-size:30px;margin-bottom:6px">Pergunte em linguagem natural</h2>
+  <p class="lead">O assistente resume dados e explica o risco. Quem decide é sempre a equipa. Respostas simuladas para o protótipo.</p>
+  <div class="msgs" id="msgs" aria-live="polite"><div class="m a">Olá. Posso resumir o risco por zona, explicar um alerta ou indicar como reportar uma ocorrência.</div></div>
+  <div class="chips2" id="chips"></div>
+  <div class="inp"><input id="q" placeholder="Escreva a sua pergunta…" aria-label="Pergunta ao assistente"><button class="btn p" id="send" type="button">Enviar</button></div></div>
+</div></section>
+
+<section id="solucoes"><div class="wrap">
+  <span class="tag">SOLUÇÕES</span><h2 style="font-size:36px">Uma plataforma, três perfis</h2>
+  <p class="lead">A mesma informação, apresentada de forma diferente conforme quem a consulta e o que precisa de decidir.</p>
+  <div class="grid g3" id="perfis"></div>
+  <div class="apps">
+    <div class="phone" id="phone" aria-label="Protótipo da app móvel SENTINEX"></div>
+    <div style="max-width:380px"><span class="tag">APP MÓVEL · CIDADÃO</span><h2 style="font-size:30px;margin-bottom:10px">Reportar em menos de um minuto</h2>
+    <ul class="l"><li>Risco da minha zona logo no ecrã inicial.</li><li>Localização automática e três passos simples.</li><li>Aviso permanente para ligar 112 em emergência.</li><li>Confirmação com número de protocolo.</li></ul><p style="margin-top:20px"><a class="btn p" href="/app/">Abrir a app SENTINEX →</a></p><p class="lead" style="margin:10px 0 0;font-size:13px">Instalável no telemóvel: abra no navegador e escolha “Adicionar ao ecrã principal”.</p></div>
+  </div>
+</div></section>
+
+<section id="sobre"><div class="wrap">
+  <span class="tag">SOBRE NÓS</span><h2 style="font-size:36px">Quem vigia Portugal</h2>
+  <p class="lead">Rede Inteligente de Proteção e Vigilância Territorial. Ver antes. Agir a tempo.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Visão</h3><p>Criar a primeira rede nacional integrada de vigilância, prevenção e resposta inteligente aos incêndios florestais.</p></div>
+    <div class="card"><h3>Missão</h3><p>Utilizar tecnologia avançada e inteligência operacional para proteger o território português de forma permanente.</p></div>
+    <div class="card"><h3>Propósito</h3><p>Garantir que a floresta portuguesa é vigiada, protegida e defendida antes que o fogo se torne tragédia.</p></div>
+  </div>
+  <h2 class="s">Valores</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Vigilância</h3><p>Presença permanente, física e digital, no território.</p></div>
+    <div class="card"><h3>Rigor</h3><p>Decisões baseadas em dados e evidência.</p></div>
+    <div class="card"><h3>Coragem</h3><p>Atuação em condições de risco elevado.</p></div>
+    <div class="card"><h3>Cooperação</h3><p>Articulação com bombeiros, proteção civil e forças de segurança.</p></div>
+    <div class="card"><h3>Inovação</h3><p>Adoção contínua de tecnologia de ponta.</p></div>
+    <div class="card"><h3>Responsabilidade ambiental</h3><p>Proteção do território como bem coletivo.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><span class="tag">O GUARDIÃO TECNOLÓGICO</span><h3>Observa. Interpreta. Protege. Atua.</h3><p>Voz clara, precisa, vigilante, determinada e tranquilizadora. Facto, impacto, ação.</p></div>
+    <div class="card"><span class="tag">FALE CONNOSCO</span><h3>Contacto institucional</h3><p>Esta secção é ilustrativa neste protótipo. Em emergência, ligue sempre 112.</p></div>
+  </div>
+</div></section>
+</main>
+<footer>Protótipo académico · Projeto de UX/UI Design com IA · Todos os dados e respostas são simulados.</footer>
+
+<script src="/assets/sxmap.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const {H,HOT,AL,LV,KC,hexPath}=SX;
+const IMP=["Condições favoráveis.","Um descuido pode originar um foco.","O fogo pode propagar-se depressa.","Um foco pode tornar-se incêndio em minutos."],
+ACT=["Mantenha-se informado.","Evite queimadas e cuidado com cigarros.","Não faça fogueiras nem use maquinaria agrícola nas horas de calor.","Evite áreas florestais e tenha um plano de saída."],
+REC=["Manter vigilância normal.","Reforçar patrulhamento por drone nas próximas 6 h.","Pré-posicionar 2 equipas e 1 drone de reconhecimento.","Pré-posicionar meios e emitir aviso à população da zona."];
+const PF={cid:["Cidadão","Quero saber o risco na minha zona e como me proteger.","Ver risco da minha zona"],ops:["Operacional","Preciso de contexto, meios próximos e tempos de chegada.","Abrir vista operacional"],cmd:["Comando","Preciso de visão nacional e de recomendações para decidir.","Abrir vista de comando"]};
+let prof="cid",approved="";
+$("#mini").innerHTML=H.map(h=>`<path class="${h.hot?"hot":"wv"}" style="animation-delay:${(h.y/390*3.4).toFixed(2)}s" d="${hexPath(h)}" fill="${KC[h.lv]}"/>`).join("");
+$("#nhot").textContent=HOT.length;
+const M=SX.create({svg:$("#mapsvg"),tip:$("#tip")});
+const badge=lv=>`<span class="badge" style="background:${KC[lv]}">${LV[lv]}</span>`;
+function bar(l,v,u,m){return`<div class="row"><span>${l}</span><span>${v}${u}</span></div><div class="bar"><b style="width:${Math.min(100,v/m*100)}%"></b></div>`}
+function seg(){$("#seg").innerHTML=Object.entries(PF).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${k==prof}">${v[0]}</button>`).join("")}
+function gate(){document.querySelectorAll("[data-ops]").forEach(b=>b.hidden=prof=="cid");if(prof=="cid"&&M.state.sim){M.toggleSim();$("#sim").classList.remove("on");$("#sim").textContent="Simular propagação"}}
+function leg(){$("#leg").innerHTML=M.legend()}
+function extras(i){const st=M.state,si=M.simInfo(),zp=M.zoneProb(i),pk=M.peak(i);let x=`<div class="row" style="margin-top:12px"><span>Pico previsto (48 h)</span><span>${pk.h} · ${LV[pk.lv]}</span></div><p class="tag" style="margin-top:14px">PREVISÃO DE RISCO · 48 H</p><div style="color:var(--tx)">${M.spark(i)}</div>`;
+ if(si&&si.wait)x+=`<div class="box"><span class="tag">SIMULAÇÃO</span><p style="margin-top:4px">O fogo inicia-se às ${SX.tlabel(si.t0).split("· ")[1]}. Avance a linha do tempo.</p></div>`;
+ else if(si)x+=`<div class="box"><span class="tag">SIMULAÇÃO · +${si.h} h</span><p style="margin-top:4px"><b>${si.n}</b> zonas afetadas${si.names.length?` · já atinge: ${si.names.slice(0,4).join(", ")}`:""}.<br><b>${si.thr}</b> zonas com 50% ou mais de probabilidade de serem atingidas nas próximas 6 h.</p><p style="font-size:12px;margin-top:4px">Vento ${si.wind}. Cenário mais provável de 48 simulações.</p>${zp&&zp.p>0&&!zp.origin?`<p style="margin-top:6px"><b>${H[i].z}:</b> ${Math.round(zp.p*100)}% de probabilidade de ser atingida (24 h), chegada média +${Math.round(zp.eta)} h.</p>`:""}</div>`;
+ if(prof!="cid")x+=`<div class="box" id="dst" style="${st.drone?"":"display:none"}">${M.droneHTML()}</div>`;return x}
+function draw(){const st=M.state,t=st.t,i=st.sel,h=H[i],lv=M.level(i),r=M.risk(i),b=badge(lv),hot=h.hot?' <span class="tag" style="margin-left:8px">● DETEÇÃO ATIVA</span>':"";let r1;
+ if(prof=="cid")r1=`<h3>${h.z}</h3><p style="margin:2px 0 10px">Zona ${h.id} · ${SX.tlabel(t)}</p>${b}${hot}<div style="margin-top:12px"><div class="fi"><b>Facto</b><span>Risco ${LV[lv].toLowerCase()} na zona de ${h.z}.</span></div><div class="fi"><b>Impacto</b><span>${IMP[lv-1]}</span></div><div class="fi"><b>Ação</b><span>${ACT[lv-1]}</span></div></div><div class="btns" style="margin-top:14px"><a class="btn p" href="/app/">Reportar na app</a></div><p class="ok" style="color:var(--k4)">Emergência? Ligue 112.</p>`;
+ else if(prof=="ops"){const T=M.temp(i,t),hu=M.humid(i,t),w=SX.windKmh(t),c=Math.round(h.v0*100);
+  r1=`<h3>${h.z} · Zona ${h.id}</h3><p style="margin:8px 0 14px">${b}${hot} <span style="margin-left:6px">${SX.tlabel(t)}</span></p>${bar("Temperatura",T,"°C",45)}${bar("Humidade",hu,"%",100)}${bar("Vento",w," km/h",45)}${bar("Combustível",c,"%",100)}<p style="font-weight:600;margin:12px 0 6px;color:var(--tx)">Meios próximos</p><div class="row"><span>Drone AIR-${10+i%20}</span><span>${3+i%7} min</span></div><div class="row" style="margin-top:4px"><span>Equipa de bombeiros</span><span>${9+i%12} min</span></div><div class="row" style="margin-top:4px"><span>Sensores online</span><span>${5+i%4} / 8</span></div>`}
+ else r1=`<h3>${h.z} · Zona ${h.id}</h3><p style="margin:8px 0 6px">${b}${hot} <span style="margin-left:6px">pontuação ${Math.round(r*100)}/100 · confiança ${82+i%14}%</span></p><p style="font-weight:600;margin:14px 0 4px;color:var(--tx)">Recomendação da IA · ${SX.tlabel(t)}</p><div class="card" style="background:var(--sf2);padding:12px 14px"><span style="color:var(--tx)">${REC[lv-1]}</span><p style="font-size:12px;margin-top:6px">Fatores: temperatura, humidade, vento e combustível vegetal.</p></div><div class="btns" style="margin-top:12px"><button class="btn p" type="button" id="ap">Aprovar recomendação</button><button class="btn" type="button">Rejeitar</button></div><div id="apm" class="ok">${approved}</div><p style="font-size:12px;margin-top:8px">A IA recomenda. O comando decide.</p>`;
+ $("#det").innerHTML=r1+extras(i);const ap=$("#ap");if(ap)ap.onclick=()=>{approved="✓ Aprovada às "+new Date().toTimeString().slice(0,5)+" (simulado)";$("#apm").textContent=approved};
+ $("#als").innerHTML=AL.map(a=>{const z=H[a.h],tx=prof=="cid"?`Risco ${LV[z.lv].toLowerCase()} na zona de ${z.z}. ${z.lv==4?"Evite áreas florestais.":"Mantenha-se atento."}`:prof=="ops"?(a.c?`Fumo detetado por câmara térmica · confiança ${a.c}%`:`Aumento de temperatura e vento · a monitorizar`):(a.c?`P1 · deteção validada pela IA (${a.c}%) · aguarda decisão`:`P3 · risco crescente · sem ação imediata`);
+  return`<button class="al" type="button" data-h="${a.h}"><i style="background:${KC[z.lv]}"></i><span><b>${z.z}</b> · ${a.t}<small>${tx}</small></span></button>`}).join("")}
+$("#layers").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#layers button").forEach(x=>x.setAttribute("aria-pressed",x==b));M.setLayer(b.dataset.l)};
+$("#t").oninput=e=>M.setT(e.target.value);
+$("#play").onclick=()=>M.play();M.on("play",p=>$("#play").textContent=p?"❚❚":"▶");
+$("#sim").onclick=()=>{const on=M.toggleSim();$("#sim").classList.toggle("on",on);$("#sim").textContent=on?"Parar simulação":"Simular propagação"};
+$("#drone").onclick=()=>M.sendDrone();
+$("#zi").onclick=()=>M.zoom(.75);$("#zo").onclick=()=>M.zoom(1.3);$("#zr").onclick=()=>M.reset();
+M.on("change",st=>{$("#t").value=st.t;$("#tl").textContent=SX.tlabel(st.t);leg();draw()});
+M.on("drone",()=>{const d=$("#dst");if(d){d.style.display="";d.innerHTML=M.droneHTML()}});
+document.addEventListener("click",e=>{const s=e.target.closest("#seg button");if(s){prof=s.dataset.p;seg();gate();draw()}const a=e.target.closest(".al");if(a)M.select(+a.dataset.h,true);const g=e.target.closest("[data-go]");if(g){prof=g.dataset.go;seg();gate();draw()}});
+$("#perfis").innerHTML=Object.entries(PF).map(([k,v])=>`<div class="card"><span class="tag">PERFIL</span><h3>${v[0]}</h3><p>${v[1]}</p><p style="margin-top:16px"><a class="btn" href="#mapa" data-go="${k}">${v[2]} →</a></p></div>`).join("");
+seg();gate();
+/* Assistente */
+const QS=["Que zonas têm risco extremo?","Resumo de hoje","Como reporto um incêndio?"];
+const ans=q=>{q=q.toLowerCase();if(/extremo|risco|zona/.test(q)){const m={};H.filter(h=>h.lv==4).forEach(h=>m[h.z]=(m[h.z]||0)+1);const t=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,4);return"Zonas com mais área em risco extremo:\n"+t.map(([z,n])=>`• ${z} (${n} zonas)`).join("\n")+"\n\nPrincipais fatores: temperatura elevada, baixa humidade e combustível vegetal acumulado."}
+ if(/resumo|hoje|semana/.test(q)){const c=[1,2,3,4].map(l=>H.filter(h=>h.lv==l).length);return`Hoje: ${c[3]} zonas em risco extremo, ${c[2]} em elevado, ${c[1]} em moderado e ${c[0]} em baixo.\n${HOT.length} deteções ativas, todas em validação pela equipa.`}
+ if(/report|incêndio|fogo|fumo|112/.test(q))return"Em emergência, ligue sempre 112.\nPara informar a rede: abra a app, confirme a localização, escolha fumo ou chamas e envie. Receberá um número de protocolo.";
+ return"Posso ajudar com risco por zona, resumo do dia e como reportar uma ocorrência. Experimente uma das sugestões."};
+const add=(c,t)=>{const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#msgs").append(d);d.scrollIntoView({block:"nearest"})};
+const ask=q=>{if(!q.trim())return;add("u",q);$("#q").value="";setTimeout(()=>add("a",ans(q)),450)};
+$("#chips").innerHTML=QS.map(q=>`<button type="button">${q}</button>`).join("");
+$("#chips").onclick=e=>{if(e.target.tagName=="BUTTON")ask(e.target.textContent)};$("#send").onclick=()=>ask($("#q").value);$("#q").onkeydown=e=>{if(e.key=="Enter")ask($("#q").value)};
+
+/* App móvel */
+let st=0,ty="";const st3=n=>`<div class="steps"><i class="${n>0?"d":""}"></i><i class="${n>1?"d":""}"></i><i class="${n>2?"d":""}"></i></div>`;
+function phone(){const p=$("#phone");
+ if(st==0)p.innerHTML=`<div class="mu">A minha zona</div><h3>Guarda</h3><div class="pc"><span class="badge" style="background:var(--k3)">Elevado</span><p style="margin-top:10px;font-size:14px;color:#F4F1EE">Evite fogueiras e maquinaria agrícola nas horas de calor.</p></div><div class="pc"><b style="font-size:14px">Alerta ativo</b><p class="mu" style="margin-top:4px">Atividade suspeita a 12 km, em validação.</p></div><button class="btn p" type="button" id="n1">Reportar ocorrência</button><div class="sos">Em emergência, ligue 112.</div>`;
+ if(st==1)p.innerHTML=`${st3(1)}<h3>Onde está o fogo?</h3><div class="pc">📍 Localização atual<br><span class="mu">Guarda · precisão 8 m</span></div><p class="mu">Pode ajustar o ponto no mapa se estiver a reportar à distância.</p><button class="btn p" type="button" id="n2">Confirmar localização</button><div class="sos">Em emergência, ligue 112.</div>`;
+ if(st==2)p.innerHTML=`${st3(2)}<h3>O que vê?</h3><div class="chp">${["Fumo","Chamas","Fumo e chamas"].map(t=>`<button type="button" aria-pressed="${t==ty}">${t}</button>`).join("")}</div><div class="pc mu">📷 Adicionar fotografia (opcional)</div><button class="btn p" type="button" id="n3" ${ty?"":"disabled style='opacity:.5'"}>Enviar reporte</button><div class="sos">Em emergência, ligue 112.</div>`;
+ if(st==3)p.innerHTML=`${st3(3)}<div style="font-size:42px;margin-top:20px">✅</div><h3>Reporte enviado</h3><div class="pc">Protocolo<br><b style="font-family:var(--fh);font-size:20px">SX-2026-0418</b></div><p class="mu">A equipa de vigilância vai validar a informação. Obrigado por proteger o território.</p><button class="btn p" type="button" id="n0">Voltar ao início</button><div class="sos">Se a situação piorar, ligue 112.</div>`}
+$("#phone").onclick=e=>{const t=e.target.closest("button");if(!t)return;if(t.id=="n1")st=1;else if(t.id=="n2")st=2;else if(t.id=="n3"){st=3}else if(t.id=="n0"){st=0;ty=""}else if(t.closest(".chp"))ty=t.textContent;phone()};
+
+/* Navegação e tema */
+const VS=["inicio","tecnologia","solucoes","mapa","sobre"];
+function route(){const v=(location.hash||"#inicio").slice(1),k=VS.includes(v)?v:"inicio";
+ document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on",s.id==k));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==k));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+$("#th").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=="light"?"dark":"light"};
+
+/* Movimento */
+(function(){
+ const tk=$("#tk"),n4=H.filter(h=>h.lv==4).length;
+ const it=[...AL.slice(0,3).map(a=>`<span><em>●</em> <b>${H[a.h].z.toUpperCase()}</b> · Fumo detetado · confiança ${a.c}%</span>`),`<span><b>${n4}</b> zonas em risco extremo</span>`,`<span>Drones em missão: <b>18</b></span>`,`<span>Sensores online: <b>97%</b></span>`,`<span>Equipas em campo: <b>142</b></span>`,`<span>Vigilância <b>24/7</b></span>`].join("");
+ tk.innerHTML=it+it;
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ /* revelar ao deslizar */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".stats>div,.feat,.grid>.card,.lead,h2.s,.apps>*").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%4)*90+"ms";io.observe(el)});
+ /* telemetria do drone */
+ const lk=$("#lk1");setInterval(()=>{if(lk)lk.textContent=`ALT ${318+Math.floor(Math.random()*5)} m · ${(3.6+Math.random()*1.6).toFixed(1)} m/s`},1300);
+ /* paralaxe do rato */
+ const hero=document.querySelector(".hero"),par=$("#par");
+ if(matchMedia("(pointer:fine)").matches)hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;par.style.setProperty("--px",(-x*26).toFixed(1)+"px");par.style.setProperty("--py",(-y*16).toFixed(1)+"px")});
+ hero.addEventListener("mouseleave",()=>{par.style.setProperty("--px","0px");par.style.setProperty("--py","0px")});
+ /* brasas */
+ const cv=$("#emb"),cx=cv.getContext("2d"),P=[];let W,Hh,run=true;
+ const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0)};fit();addEventListener("resize",fit);
+ const mk=(init)=>({x:Math.random()*W,y:init?Math.random()*Hh:Hh+10,r:.6+Math.random()*1.9,vy:.3+Math.random()*1.0,ph:Math.random()*6.28,sp:.01+Math.random()*.02,a:.35+Math.random()*.6});
+ for(let i=0;i<70;i++)P.push(mk(true));
+ (function loop(){if(run){cx.clearRect(0,0,W,Hh);for(const p of P){p.y-=p.vy;p.ph+=p.sp;p.x+=Math.sin(p.ph)*.5;if(p.y<-10||p.x<-10||p.x>W+10)Object.assign(p,mk(false));
+  const a=p.a*Math.min(1,p.y/(Hh*.5)+.2);cx.beginPath();cx.fillStyle=`rgba(255,${130+Math.floor(p.r*30)},40,${a})`;cx.shadowColor="rgba(255,106,0,.9)";cx.shadowBlur=8;cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
+  requestAnimationFrame(loop)})();
+ new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(hero);
+})();
+M.paint();phone();
+</script>
+</body>
+</html>

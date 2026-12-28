@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SENTINEX – App</title>
+<meta name="description" content="App SENTINEX: risco de incêndio na sua zona, alertas e reporte de ocorrências. Protótipo académico com dados simulados.">
+<meta name="theme-color" content="#080A0B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SENTINEX">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/sxmap.css">
+<style>
+:root{--bg:#080A0B;--sf:#0F1214;--sf2:#15191B;--ln:#30383B;--tx:#F4F1EE;--mu:#A9B1B8;--or:#FF6A00;--ob:linear-gradient(180deg,#CC4A10,#AE380B);--k1:#35C28B;--k2:#F2D14B;--k3:#FF9A1F;--k4:#F0384B;--fh:"Space Grotesk",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:400 15px/1.5 var(--fb)}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;border-inline:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.bar img{width:22px;height:28px}.bar b{font:700 18px var(--fh);letter-spacing:.06em}.bar b i{font-style:normal;color:var(--or)}
+.sos{margin-left:auto;background:#2a1118;border:1px solid #6b2230;color:#ffb3bd;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;text-decoration:none}
+main{flex:1;overflow:auto;padding:18px 16px 24px}
+.v{display:none}.v.on{display:block}
+.mu{color:var(--mu);font-size:13px}
+.card{background:linear-gradient(135deg,#1c120d,#101416 70%);border:1px solid #4a2f1f;border-radius:12px;padding:16px;margin:14px 0}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font:600 13px var(--fh);color:#080A0B}
+.zone{font-size:34px;margin:2px 0 8px}
+.fi{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}.fi:last-child{border:0}
+.fi b{color:var(--or);font:600 12px var(--fh);letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+h2{font-size:18px;margin:22px 0 8px}
+.al{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin-bottom:8px}
+.al i{width:4px;border-radius:2px;flex:none;background:var(--k4)}.al small{display:block;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:10px;border:1px solid var(--or);background:transparent;color:var(--or);font-weight:600;text-decoration:none}
+.btn.p{background:var(--ob);color:#fff;border-color:transparent}.btn.wide{width:100%;margin-top:14px}.btn[disabled]{opacity:.45}
+.lnk{background:none;border:0;color:var(--or);text-decoration:underline;font-size:13px;margin-left:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);background:var(--sf);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{background:none;border:0;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mu)}
+.tabs button[aria-current="page"]{color:var(--or)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hot{animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--ln)}.steps i.d{background:var(--or)}
+.chp{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chp button{border:1px solid #5a2f1a;background:#120c09;border-radius:999px;padding:10px 16px}
+.chp button[aria-pressed="true"]{background:var(--or);color:#080A0B;border-color:var(--or);font-weight:600}
+.demo{font-size:12px;color:var(--mu);border:1px dashed var(--ln);border-radius:8px;padding:8px 10px;margin-top:14px}
+.err{color:#ffb3bd;font-size:13px;margin-top:8px}
+#mw{height:50dvh;min-height:300px;border:1px solid var(--ln);border-radius:12px}
+.seg{display:flex;background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:3px;gap:2px;margin:10px 0}.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:8px;font-weight:500;color:var(--mu)}.seg button[aria-pressed="true"]{background:var(--ob);color:#fff}
+.time{display:flex;align-items:center;gap:10px;margin:12px 0}.time button{width:42px;height:42px;border-radius:50%;border:1px solid var(--or);background:var(--sf2);color:var(--or);flex:none}
+#t{flex:1;accent-color:var(--or)}#tl{min-width:100px;font:600 13px var(--fh);text-align:right}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .btn{padding:11px 8px;font-size:14px}.btn.on{background:var(--ob);color:#fff;border-color:transparent}
+.box{background:var(--sf2);border:1px solid #4a2f1f;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}.box p{color:var(--mu)}.box b{color:var(--tx)}
+.tag{font:600 11px var(--fb);letter-spacing:.12em;color:var(--or)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar"><img src="/assets/symbol.png" alt=""><b>SENTINE<i>X</i></b><a class="sos" href="tel:112" aria-label="Ligar para o 112, número de emergência">Emergência 112</a></div>
+  <main>
+    <section class="v on" id="v-home" aria-label="Início"></section>
+    <section class="v" id="v-mapa" aria-label="Mapa de risco">
+      <h1 style="font-size:24px">Mapa de risco</h1><p class="mu">Dois dedos para aproximar · toque numa zona.</p>
+      <div class="seg" id="layers" role="group" aria-label="Camadas"><button type="button" data-l="risk" aria-pressed="true">Risco</button><button type="button" data-l="temp" aria-pressed="false">Temperatura</button><button type="button" data-l="wind" aria-pressed="false">Vento</button></div>
+      <div class="sxm" id="mw"><svg id="mp" role="img" aria-label="Mapa de Portugal continental por zonas hexagonais coloridas por nível de risco"></svg><div id="tip" class="sxtip"></div><div class="sxleg" id="leg"></div><div class="sxzc"><button id="zi" type="button" aria-label="Aproximar">+</button><button id="zo" type="button" aria-label="Afastar">−</button><button id="zr" type="button" aria-label="Repor vista" style="font-size:13px">⌂</button></div></div>
+      <div class="time"><button id="play" type="button" aria-label="Reproduzir previsão">▶</button><input id="t" type="range" min="0" max="48" value="0" aria-label="Horas a partir de agora"><output id="tl">Agora · 16:00</output></div>
+      <div class="acts"><button class="btn" id="sim" type="button">Ver propagação</button><button class="btn" id="drone" type="button">Drone a caminho</button></div>
+      <div class="card" id="sheet"></div>
+    </section>
+    <section class="v" id="v-reportar" aria-label="Reportar ocorrência"></section>
+  </main>
+  <nav class="tabs" aria-label="Navegação da app">
+    <button data-v="home"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Início</button>
+    <button data-v="mapa"><svg viewBox="0 0 24 24"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
+    <button data-v="reportar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Reportar</button>
+  </nav>
+</div>
+<script src="/assets/sxmap.js"></script>
+<script>
+const $=s=>document.querySelector(s),LV=["","Baixo","Moderado","Elevado","Extremo"],KC=["","var(--k1)","var(--k2)","var(--k3)","var(--k4)"];
+const IMP=["Condições favoráveis.","Um descuido pode originar um foco.","O fogo pode propagar-se depressa.","Um foco pode tornar-se incêndio em minutos."],
+ACT=["Mantenha-se informado.","Evite queimadas e cuidado com cigarros.","Não faça fogueiras nem use maquinaria agrícola nas horas de calor.","Evite áreas florestais e tenha um plano de saída."];
+const {H,HOT,near,hexPath}=SX;
+const AL=[{h:HOT[0],t:"há 2 min"},{h:HOT[1],t:"há 9 min"},{h:HOT[2],t:"há 17 min"}];
+let mine=near(-7.27,40.54),st=0,loc=null,ty="",photo="",err="";
+const km=(a,b)=>Math.round(Math.hypot(H[a].x-H[b].x,H[a].y-H[b].y)*1.5);
+
+function home(){const h=H[mine],al=AL.map(a=>({...a,d:km(a.h,mine)})).sort((a,b)=>a.d-b.d);
+ $("#v-home").innerHTML=`<p class="mu">A minha zona</p><h1 class="zone">${h.z}</h1><span class="badge" style="background:${KC[h.lv]}">${LV[h.lv]}</span><button class="lnk" data-v="mapa">Mudar zona</button>
+ <div class="card"><div class="fi"><b>Facto</b><span>Risco ${LV[h.lv].toLowerCase()} na zona de ${h.z}.</span></div><div class="fi"><b>Impacto</b><span>${IMP[h.lv-1]}</span></div><div class="fi"><b>Ação</b><span>${ACT[h.lv-1]}</span></div></div>
+ <p class="tag" style="margin-top:18px">PREVISÃO DE RISCO · 48 H</p><div style="color:var(--tx)">${M.spark(mine)}</div><h2>Alertas perto de si</h2>${al.map(a=>`<div class="al" data-h="${a.h}" role="button" tabindex="0"><i></i><span><b>${H[a.h].z}</b> · ${a.t}<small>Atividade suspeita em validação · a ${a.d} km</small></span></div>`).join("")}
+ <button class="btn p wide" data-v="reportar">Reportar ocorrência</button><div id="inst"></div>
+ <p class="demo">Protótipo académico com dados simulados. Em emergência, ligue sempre 112.</p>`;
+ if(window.__ip)$("#inst").innerHTML='<button class="btn wide" id="ib">Instalar a app</button>'}
+const M=SX.create({svg:$("#mp"),tip:$("#tip")});M.state.sel=mine;M.setMine(mine);
+function sheet(){const sx=M.state,i=sx.sel,h=H[i],lv=M.level(i),si=M.simInfo(),zp=M.zoneProb(i),pk=M.peak(i),b=`<span class="badge" style="background:${SX.KC[lv]}">${LV[lv]}</span>`;
+ let x=`<h3 style="font-size:20px">${h.z}${i==mine?' <span class="mu">· a minha zona</span>':""}</h3><p style="margin:8px 0">${b}${h.hot?' <span class="tag" style="margin-left:6px">● DETEÇÃO ATIVA</span>':""} <span class="mu">${SX.tlabel(sx.t)}</span></p><div class="fi"><b>Impacto</b><span>${IMP[lv-1]}</span></div><div class="fi"><b>Ação</b><span>${ACT[lv-1]}</span></div><div class="fi"><b>Pico</b><span>${pk.h} · ${LV[pk.lv]}</span></div><div style="color:var(--tx)">${M.spark(i)}</div>`;
+ if(si&&si.wait)x+=`<div class="box"><span class="tag">PROPAGAÇÃO</span><p>O fogo inicia-se às ${SX.tlabel(si.t0).split("· ")[1]}. Avance a linha do tempo.</p></div>`;
+ else if(si)x+=`<div class="box"><span class="tag">PROPAGAÇÃO · +${si.h} H</span><p style="margin-top:4px"><b>${si.n}</b> zonas afetadas${si.names.length?` · já atinge: ${si.names.slice(0,3).join(", ")}`:""}.<br><b>${si.thr}</b> zonas com 50% ou mais de probabilidade nas próximas 6 h.</p>${zp&&zp.p>0&&!zp.origin?`<p style="margin-top:6px"><b>${h.z}:</b> ${Math.round(zp.p*100)}% de probabilidade (24 h), chegada média +${Math.round(zp.eta)} h.</p>`:""}<p style="font-size:12px;margin-top:4px">Vento ${si.wind}. Simulado.</p></div>`;
+ x+=`<div class="box" id="dst" style="${sx.drone?"":"display:none"}">${M.droneHTML()}</div>`;
+ if(i!=mine)x+='<button class="btn p wide" id="setm">Definir como a minha zona</button>';
+ $("#sheet").innerHTML=x}
+M.on("change",sx=>{$("#t").value=sx.t;$("#tl").textContent=SX.tlabel(sx.t);$("#leg").innerHTML=M.legend();sheet()});
+M.on("play",p=>$("#play").textContent=p?"❚❚":"▶");
+M.on("drone",()=>{const d=$("#dst");if(d){d.style.display="";d.innerHTML=M.droneHTML()}});
+$("#layers").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#layers button").forEach(x=>x.setAttribute("aria-pressed",x==b));M.setLayer(b.dataset.l)};
+$("#t").oninput=e=>M.setT(e.target.value);$("#play").onclick=()=>M.play();
+$("#sim").onclick=()=>{const on=M.toggleSim();$("#sim").classList.toggle("on",on);$("#sim").textContent=on?"Parar propagação":"Ver propagação"};
+$("#drone").onclick=()=>M.sendDrone();
+$("#zi").onclick=()=>M.zoom(.75);$("#zo").onclick=()=>M.zoom(1.3);$("#zr").onclick=()=>M.reset();
+function rep(){const p=$("#v-reportar"),s3=n=>`<div class="steps"><i class="${n>0?"d":""}"></i><i class="${n>1?"d":""}"></i><i class="${n>2?"d":""}"></i></div>`,sos='<a class="btn" style="width:100%;margin-top:12px;border-color:#6b2230;color:#ffb3bd" href="tel:112">Emergência? Ligar 112</a>';
+ if(st==0)p.innerHTML=`<h1 style="font-size:24px">Reportar ocorrência</h1><p class="mu" style="margin:6px 0 14px">Se vir fumo ou chamas, ligue primeiro 112. Depois pode informar a rede SENTINEX.</p>${sos}<button class="btn p wide" id="go1">Começar</button><p class="demo">Demonstração: nenhum reporte é enviado.</p>`;
+ if(st==1)p.innerHTML=`${s3(1)}<h1 style="font-size:24px">Onde está o fogo?</h1><div class="card">📍 ${loc?loc.txt:"Localização por definir"}</div><button class="btn wide" id="gps">Usar a minha localização</button><button class="btn wide" id="zn">Usar a minha zona (${H[mine].z})</button>${err?`<p class="err">${err}</p>`:""}<button class="btn p wide" id="go2" ${loc?"":"disabled"}>Confirmar localização</button><p class="demo">A localização fica apenas neste dispositivo.</p>`;
+ if(st==2)p.innerHTML=`${s3(2)}<h1 style="font-size:24px">O que vê?</h1><div class="chp">${["Fumo","Chamas","Fumo e chamas"].map(t=>`<button type="button" aria-pressed="${t==ty}">${t}</button>`).join("")}</div><label class="btn wide" style="cursor:pointer">📷 ${photo?photo:"Adicionar fotografia (opcional)"}<input type="file" id="ph" accept="image/*" capture="environment" hidden></label><button class="btn p wide" id="go3" ${ty?"":"disabled"}>Enviar reporte</button>${sos}`;
+ if(st==3)p.innerHTML=`${s3(3)}<div style="font-size:44px;margin-top:10px">✅</div><h1 style="font-size:24px">Reporte registado</h1><div class="card">Protocolo<br><b style="font:700 22px var(--fh)">${pr}</b></div><p class="mu">A equipa de vigilância validaria a informação. Obrigado por proteger o território.</p><p class="demo">Demonstração: este reporte não foi enviado a nenhuma entidade. Se a situação piorar, ligue 112.</p><button class="btn p wide" id="go0">Voltar ao início</button>${sos}`}
+let pr="";
+$("#v-reportar").onclick=e=>{const t=e.target.closest("button,label");if(!t)return;const id=t.id;
+ if(id=="go1")st=1;else if(id=="gps"){if(!navigator.geolocation){err="Localização indisponível neste dispositivo.";}else{err="";navigator.geolocation.getCurrentPosition(q=>{loc={txt:`${q.coords.latitude.toFixed(4)}, ${q.coords.longitude.toFixed(4)} (±${Math.round(q.coords.accuracy)} m)`};rep()},()=>{err="Sem permissão de localização. Use a sua zona.";rep()},{enableHighAccuracy:true,timeout:10000});return}}
+ else if(id=="zn")loc={txt:`${H[mine].z} (zona selecionada)`};else if(id=="go2")st=2;else if(id=="go3"){pr="SX-2026-"+String(Math.floor(Math.random()*9000)+1000);st=3}else if(id=="go0"){st=0;loc=null;ty="";photo="";err=""}
+ else if(t.closest(".chp"))ty=t.textContent;else return;rep()};
+document.addEventListener("change",e=>{if(e.target.id=="ph"){photo=e.target.files[0]?e.target.files[0].name:"";rep()}});
+document.addEventListener("click",e=>{const v=e.target.closest("[data-v]");if(v){location.hash=v.dataset.v;return}
+ if(e.target.id=="setm"){mine=M.state.sel;M.setMine(mine);home()}
+ const al=e.target.closest(".al[data-h]");if(al){location.hash="mapa";M.select(+al.dataset.h,true)}
+ if(e.target.id=="ib"&&window.__ip){window.__ip.prompt();window.__ip=null;$("#inst").innerHTML=""}});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__ip=e;home()});
+const VS=["home","mapa","reportar"];
+function route(){const v=VS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id=="v-"+v));
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v==v?"page":"false"));$("main").scrollTop=0}
+addEventListener("hashchange",route);home();M.paint();rep();route();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/app/sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
